@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CS Free Social Media Tools
+
+A professional Next.js web application offering free social media tools for content creators.
+
+## Features
+
+- **Thumbnail Maker** - Design custom thumbnails for YouTube, Instagram, and more
+- **Hashtag Generator** - Generate relevant hashtags by category
+- **Caption Generator** - Create engaging captions for any platform
+- **Bio Generator** - Craft compelling profile bios
+- **YouTube Thumbnail Downloader** - Download video thumbnails in multiple resolutions
+- **Instagram Photo Downloader** - Save public Instagram images
+- **Video Downloader** - Download videos where legally permitted
+- **Character Counter** - Count characters with platform-specific limits
+- **Text Formatter** - Unicode text styling for social media
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a `.env.local` file:
 
-## Learn More
+```
+NEXT_PUBLIC_SITE_URL=https://yourdomain.com
+NEXT_PUBLIC_ADSENSE_CLIENT_ID=ca-pub-XXXXXXXXXXXXXXXX
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Google AdSense Setup
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Replace `ca-pub-XXXXXXXXXXXXXXXX` in `public/ads.txt` with your AdSense publisher ID
+2. Set `NEXT_PUBLIC_ADSENSE_CLIENT_ID` in your environment variables
+3. Update the meta tag in `src/app/layout.tsx`
+4. Ensure Privacy Policy, Terms, and Cookie Policy pages are accessible
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## SEO
 
-## Deploy on Vercel
+- Full Open Graph and Twitter Card meta tags
+- JSON-LD structured data (WebSite, Organization, WebApplication)
+- Automatic sitemap.xml and robots.txt generation
+- Canonical URLs on all pages
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Tech Stack
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS 4
+- Lucide React icons
+
+## Contact
+
+thecodesplitters@gmail.com
