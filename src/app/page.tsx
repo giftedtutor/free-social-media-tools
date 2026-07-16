@@ -78,11 +78,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Ad Unit */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <AdUnit slot="home-top" className="mb-8" />
-      </div>
-
       {/* Tools Grid */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 [content-visibility:auto]">
         <div className="text-center">
@@ -130,7 +125,10 @@ export default function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 [content-visibility:auto]">
+        <div className="mx-auto mb-12 max-w-7xl">
+          <AdUnit slot="home-bottom" />
+        </div>
         <div className="gradient-bg relative overflow-hidden rounded-3xl px-8 py-16 text-center shadow-xl shadow-indigo-500/20 sm:px-16">
           <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-50" />
           <h2 className="relative text-3xl font-bold text-white sm:text-4xl">

@@ -3,7 +3,7 @@ import { Inter } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { AdSenseScript } from "@/components/seo/AdSense";
-import { CookieConsent } from "@/components/seo/CookieConsent";
+import { CookieConsentLoader } from "@/components/seo/CookieConsentLoader";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { createMetadata } from "@/lib/metadata";
 import {
@@ -75,7 +75,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <CookieConsent />
+        <CookieConsentLoader />
       </body>
     </html>
   );

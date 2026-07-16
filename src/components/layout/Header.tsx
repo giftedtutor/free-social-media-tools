@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { ToolsMenu } from "./ToolsMenu";
-import { MobileNav } from "./MobileNav";
+import { ToolsMenu, MobileNav } from "./HeaderClient";
 
 const navLinks = [
   { href: "/", label: "Home" },

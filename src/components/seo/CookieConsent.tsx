@@ -11,17 +11,23 @@ export function CookieConsent() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    if (localStorage.getItem(CONSENT_KEY)) return;
+
+    let shown = false;
     const showBanner = () => {
-      const consent = localStorage.getItem(CONSENT_KEY);
-      if (!consent) setVisible(true);
+      if (shown) return;
+      shown = true;
+      setVisible(true);
     };
 
-    const idle = window.requestIdleCallback;
-    if (idle) {
-      idle(showBanner, { timeout: 3000 });
-    } else {
-      setTimeout(showBanner, 2000);
-    }
+    const timer = window.setTimeout(showBanner, 10000);
+    const onScroll = () => showBanner();
+
+    window.addEventListener("scroll", onScroll, { once: true, passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   const accept = () => {
