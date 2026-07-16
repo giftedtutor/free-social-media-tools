@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Mail, Heart } from "lucide-react";
 import { Logo } from "./Logo";
 import { tools } from "@/lib/tools-data";
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/constants";
@@ -14,9 +13,9 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="mt-auto border-t border-border bg-card">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="content-deferred mt-auto border-t border-border bg-card">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
           <div className="sm:col-span-2 lg:col-span-1">
             <Logo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
@@ -27,12 +26,11 @@ export function Footer() {
               href={`mailto:${CONTACT_EMAIL}`}
               className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-indigo-700 underline-offset-2 hover:text-indigo-900 hover:underline"
             >
-              <Mail className="h-4 w-4" aria-hidden="true" />
               {CONTACT_EMAIL}
             </a>
           </div>
 
-          <div>
+          <div className="hidden sm:block">
             <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
               Tools
             </h3>
@@ -50,7 +48,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="hidden lg:block">
             <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
               More Tools
             </h3>
@@ -68,7 +66,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="hidden sm:block">
             <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
               Legal
             </h3>
@@ -103,12 +101,23 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
+        <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 sm:mt-10 sm:flex-row sm:gap-4 sm:pt-8">
           <p className="text-sm text-muted-foreground">
             &copy; {currentYear} {SITE_NAME}. All rights reserved.
           </p>
-          <p className="flex items-center gap-1 text-sm text-muted-foreground">
-            Made with <Heart className="h-4 w-4 text-red-500" /> for creators
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:hidden">
+            <Link href="/privacy" className="text-xs text-muted-foreground hover:text-primary">
+              Privacy
+            </Link>
+            <Link href="/terms" className="text-xs text-muted-foreground hover:text-primary">
+              Terms
+            </Link>
+            <Link href="/contact" className="text-xs text-muted-foreground hover:text-primary">
+              Contact
+            </Link>
+          </div>
+          <p className="hidden text-sm text-muted-foreground sm:block">
+            Made with care for creators
           </p>
         </div>
       </div>

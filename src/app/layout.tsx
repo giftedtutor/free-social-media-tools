@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { AdSenseScript } from "@/components/seo/AdSense";
@@ -14,14 +13,6 @@ import {
 } from "@/lib/constants";
 import { tools } from "@/lib/tools-data";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "optional",
-  preload: true,
-  adjustFontFallback: true,
-});
 
 export const metadata: Metadata = createMetadata({
   title: SITE_NAME,
@@ -58,7 +49,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full`}>
+    <html lang="en" className="h-full">
       <head>
         <JsonLd data={websiteJsonLd} />
         <JsonLd data={organizationJsonLd} />

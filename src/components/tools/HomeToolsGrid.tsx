@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { tools } from "@/lib/tools-data";
 
 const MOBILE_TOOL_LIMIT = 4;
@@ -7,7 +6,7 @@ const MOBILE_TOOL_LIMIT = 4;
 export function HomeToolsGrid() {
   return (
     <>
-      <div className="mt-12 grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+      <div className="mt-8 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
         {tools.map((tool, index) => (
           <Link
             key={tool.slug}
@@ -24,7 +23,7 @@ export function HomeToolsGrid() {
             </p>
             <span className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-indigo-700 sm:mt-3">
               Open tool
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <span aria-hidden="true">→</span>
             </span>
           </Link>
         ))}
@@ -35,7 +34,7 @@ export function HomeToolsGrid() {
           className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground"
         >
           View all {tools.length} tools
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <span aria-hidden="true">→</span>
         </Link>
       </div>
     </>
