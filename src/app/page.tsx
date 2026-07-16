@@ -40,20 +40,20 @@ export default function HomePage() {
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-white to-purple-50" />
-          <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-indigo-200/30 blur-3xl" />
-          <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-purple-200/30 blur-3xl" />
+          <div className="absolute -top-40 -right-40 hidden h-80 w-80 rounded-full bg-indigo-200/30 blur-3xl sm:block" />
+          <div className="absolute -bottom-40 -left-40 hidden h-80 w-80 rounded-full bg-purple-200/30 blur-3xl sm:block" />
         </div>
 
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
-          <div className="text-center animate-fade-in-up">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-4 py-1.5 text-sm font-medium text-indigo-700">
-              <Sparkles className="h-4 w-4" />
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-28 lg:px-8">
+          <div className="text-center">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-4 py-1.5 text-sm font-medium text-indigo-800">
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
               Free Social Media Tools for Creators
             </div>
             <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
               Create, Generate & Download
               <br />
-              <span className="gradient-text">Social Media Content</span>
+              <span className="text-indigo-700">Social Media Content</span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
               Professional-grade tools to design thumbnails, generate hashtags,
@@ -65,7 +65,7 @@ export default function HomePage() {
                 className="gradient-bg inline-flex items-center gap-2 rounded-xl px-6 py-3 text-base font-semibold text-white shadow-lg shadow-indigo-500/25 transition-all hover:shadow-indigo-500/40 hover:brightness-110"
               >
                 Start Creating
-                <ArrowRight className="h-5 w-5" />
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
               <Link
                 href="/tools/hashtag-generator"
@@ -84,7 +84,7 @@ export default function HomePage() {
       </div>
 
       {/* Tools Grid */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 [content-visibility:auto]">
         <div className="text-center">
           <h2 className="text-3xl font-bold tracking-tight text-foreground">
             All Social Media Tools
@@ -101,7 +101,7 @@ export default function HomePage() {
       </section>
 
       {/* Features */}
-      <section className="border-t border-border bg-card">
+      <section className="border-t border-border bg-card [content-visibility:auto]">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="text-3xl font-bold tracking-tight text-foreground">
@@ -115,7 +115,7 @@ export default function HomePage() {
             {features.map((feature) => (
               <div key={feature.title} className="text-center">
                 <div className="gradient-bg mx-auto flex h-14 w-14 items-center justify-center rounded-2xl shadow-lg shadow-indigo-500/20">
-                  <feature.icon className="h-7 w-7 text-white" />
+                  <feature.icon className="h-7 w-7 text-white" aria-hidden="true" />
                 </div>
                 <h3 className="mt-4 text-lg font-semibold text-foreground">
                   {feature.title}
@@ -136,7 +136,7 @@ export default function HomePage() {
           <h2 className="relative text-3xl font-bold text-white sm:text-4xl">
             Ready to Level Up Your Content?
           </h2>
-          <p className="relative mx-auto mt-4 max-w-xl text-lg text-indigo-100">
+          <p className="relative mx-auto mt-4 max-w-xl text-lg text-white/95">
             Join thousands of creators using CS Free Social Media Tools to streamline their
             social media workflow.
           </p>
@@ -145,7 +145,7 @@ export default function HomePage() {
             className="relative mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-8 py-3.5 text-base font-semibold text-indigo-600 shadow-lg transition-all hover:bg-indigo-50"
           >
             Get Started Free
-            <ArrowRight className="h-5 w-5" />
+            <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </Link>
         </div>
       </section>

@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Math&display=swap");
-
 @import "tailwindcss";
 
 :root {
@@ -7,17 +5,18 @@
   --foreground: #0f172a;
   --card: #ffffff;
   --card-foreground: #0f172a;
-  --primary: #6366f1;
+  --primary: #4f46e5;
   --primary-foreground: #ffffff;
   --secondary: #f1f5f9;
   --secondary-foreground: #334155;
   --muted: #f8fafc;
-  --muted-foreground: #64748b;
-  --accent: #818cf8;
+  --muted-foreground: #475569;
+  --accent: #4338ca;
   --border: #e2e8f0;
-  --ring: #6366f1;
-  --gradient-start: #6366f1;
-  --gradient-end: #8b5cf6;
+  --ring: #4f46e5;
+  --gradient-start: #4f46e5;
+  --gradient-end: #7c3aed;
+  --link: #4338ca;
 }
 
 @theme inline {
@@ -59,9 +58,15 @@ body {
 }
 
 .glass {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+@media (min-width: 768px) {
+  .glass {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
 }
 
 @keyframes fade-in-up {
@@ -123,10 +128,48 @@ body {
 }
 
 .prose-content a {
-  color: var(--primary);
+  color: var(--link);
   text-decoration: underline;
 }
 
 .prose-content a:hover {
-  color: var(--accent);
+  color: var(--primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up,
+  .animate-float {
+    animation: none;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.sr-only:focus {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 9999;
+  width: auto;
+  height: auto;
+  padding: 0.75rem 1rem;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  background: var(--primary);
+  color: white;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }

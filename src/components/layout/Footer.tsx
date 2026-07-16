@@ -25,9 +25,9 @@ export function Footer() {
             </p>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-accent"
+              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-indigo-700 underline-offset-2 hover:text-indigo-900 hover:underline"
             >
-              <Mail className="h-4 w-4" />
+              <Mail className="h-4 w-4" aria-hidden="true" />
               {CONTACT_EMAIL}
             </a>
           </div>

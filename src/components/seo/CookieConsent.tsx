@@ -11,9 +11,16 @@ export function CookieConsent() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const consent = localStorage.getItem(CONSENT_KEY);
-    if (!consent) {
-      setVisible(true);
+    const showBanner = () => {
+      const consent = localStorage.getItem(CONSENT_KEY);
+      if (!consent) setVisible(true);
+    };
+
+    const idle = window.requestIdleCallback;
+    if (idle) {
+      idle(showBanner, { timeout: 3000 });
+    } else {
+      setTimeout(showBanner, 2000);
     }
   }, []);
 
@@ -30,21 +37,26 @@ export function CookieConsent() {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-[100] p-4 sm:p-6">
+    <div
+      className="fixed bottom-0 left-0 right-0 z-[100] p-4 sm:p-6"
+      role="dialog"
+      aria-labelledby="cookie-consent-title"
+      aria-describedby="cookie-consent-desc"
+    >
       <div className="mx-auto flex max-w-4xl flex-col gap-4 rounded-2xl border border-border bg-card p-5 shadow-2xl sm:flex-row sm:items-center sm:justify-between">
         <div className="flex-1">
-          <p className="text-sm font-medium text-foreground">
+          <p id="cookie-consent-title" className="text-sm font-medium text-foreground">
             We use cookies
           </p>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p id="cookie-consent-desc" className="mt-1 text-sm text-muted-foreground">
             We use cookies and similar technologies, including Google AdSense,
             to serve ads and analyze traffic. By clicking Accept, you consent to
             our use of cookies. See our{" "}
-            <Link href="/cookie-policy" className="text-primary underline">
+            <Link href="/cookie-policy" className="font-medium text-indigo-700 underline hover:text-indigo-900">
               Cookie Policy
             </Link>{" "}
             and{" "}
-            <Link href="/privacy" className="text-primary underline">
+            <Link href="/privacy" className="font-medium text-indigo-700 underline hover:text-indigo-900">
               Privacy Policy
             </Link>
             .

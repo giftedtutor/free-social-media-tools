@@ -7,9 +7,10 @@ export function Logo({ size = "default" }: { size?: "default" | "large" }) {
   const textSize = size === "large" ? "text-xl sm:text-2xl" : "text-sm sm:text-base max-w-[140px] sm:max-w-none leading-tight";
 
   return (
-    <Link href="/" className="group flex items-center gap-2.5">
+    <Link href="/" className="group flex items-center gap-2.5" aria-label={`${SITE_NAME} home`}>
       <div
         className={`${iconSize} gradient-bg flex items-center justify-center rounded-xl shadow-lg shadow-indigo-500/25 transition-transform group-hover:scale-105`}
+        aria-hidden="true"
       >
         <Sparkles className="h-1/2 w-1/2 text-white" />
       </div>

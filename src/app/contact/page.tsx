@@ -34,7 +34,7 @@ export default function ContactPage() {
           </p>
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="mt-4 inline-block text-sm font-medium text-primary hover:text-accent"
+            className="mt-4 inline-block text-sm font-medium text-indigo-700 underline-offset-2 hover:text-indigo-900 hover:underline"
           >
             {CONTACT_EMAIL}
           </a>
@@ -52,7 +52,7 @@ export default function ContactPage() {
           </p>
           <a
             href={`mailto:${CONTACT_EMAIL}?subject=Feedback for ${SITE_NAME}`}
-            className="mt-4 inline-block text-sm font-medium text-primary hover:text-accent"
+            className="mt-4 inline-block text-sm font-medium text-indigo-700 underline-offset-2 hover:text-indigo-900 hover:underline"
           >
             Send Feedback
           </a>

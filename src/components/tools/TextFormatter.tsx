@@ -126,7 +126,7 @@ export function TextFormatter() {
                 </div>
                 <p
                   className="uni-text mt-2 break-all text-lg text-foreground"
-                  style={{ fontFamily: "'Noto Sans Math', 'Segoe UI Symbol', sans-serif" }}
+                  style={{ fontFamily: "var(--font-noto-math), 'Segoe UI Symbol', sans-serif" }}
                 >
                   {formatted}
                 </p>
@@ -149,7 +149,7 @@ export function TextFormatter() {
                 </span>
                 <p
                   className="mt-1 text-lg"
-                  style={{ fontFamily: "'Noto Sans Math', 'Segoe UI Symbol', sans-serif" }}
+                  style={{ fontFamily: "var(--font-noto-math), 'Segoe UI Symbol', sans-serif" }}
                 >
                   {style.example}
                 </p>
