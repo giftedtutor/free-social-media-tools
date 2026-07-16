@@ -1,37 +1,7 @@
 import Link from "next/link";
-import {
-  Sparkles,
-  Zap,
-  Shield,
-  Smartphone,
-  ArrowRight,
-} from "lucide-react";
-import { ToolCard } from "@/components/tools/ToolCard";
+import { ArrowRight } from "lucide-react";
+import { HomeToolsGrid } from "@/components/tools/HomeToolsGrid";
 import { AdUnit } from "@/components/seo/AdSense";
-import { tools } from "@/lib/tools-data";
-
-const features = [
-  {
-    icon: Zap,
-    title: "Lightning Fast",
-    description: "All tools run instantly in your browser. No sign-up, no waiting.",
-  },
-  {
-    icon: Shield,
-    title: "100% Free & Safe",
-    description: "Completely free to use. Your data stays in your browser.",
-  },
-  {
-    icon: Smartphone,
-    title: "Fully Responsive",
-    description: "Works perfectly on desktop, tablet, and mobile devices.",
-  },
-  {
-    icon: Sparkles,
-    title: "Professional Quality",
-    description: "Create content that stands out with our polished tools.",
-  },
-];
 
 export default function HomePage() {
   return (
@@ -47,7 +17,6 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-28 lg:px-8">
           <div className="text-center">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-4 py-1.5 text-sm font-medium text-indigo-800">
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
               Free Social Media Tools for Creators
             </div>
             <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
@@ -79,7 +48,7 @@ export default function HomePage() {
       </section>
 
       {/* Tools Grid */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 [content-visibility:auto]">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="text-center">
           <h2 className="text-3xl font-bold tracking-tight text-foreground">
             All Social Media Tools
@@ -88,49 +57,15 @@ export default function HomePage() {
             Everything you need to create and grow your social presence
           </p>
         </div>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {tools.map((tool) => (
-            <ToolCard key={tool.slug} tool={tool} />
-          ))}
-        </div>
-      </section>
-
-      {/* Features */}
-      <section className="border-t border-border bg-card [content-visibility:auto]">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground">
-              Why Choose CS Free Social Media Tools?
-            </h2>
-            <p className="mt-3 text-lg text-muted-foreground">
-              Built for creators who demand quality and speed
-            </p>
-          </div>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {features.map((feature) => (
-              <div key={feature.title} className="text-center">
-                <div className="gradient-bg mx-auto flex h-14 w-14 items-center justify-center rounded-2xl shadow-lg shadow-indigo-500/20">
-                  <feature.icon className="h-7 w-7 text-white" aria-hidden="true" />
-                </div>
-                <h3 className="mt-4 text-lg font-semibold text-foreground">
-                  {feature.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {feature.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
+        <HomeToolsGrid />
       </section>
 
       {/* CTA */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 [content-visibility:auto]">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto mb-12 max-w-7xl">
           <AdUnit slot="home-bottom" />
         </div>
         <div className="gradient-bg relative overflow-hidden rounded-3xl px-8 py-16 text-center shadow-xl shadow-indigo-500/20 sm:px-16">
-          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-50" />
           <h2 className="relative text-3xl font-bold text-white sm:text-4xl">
             Ready to Level Up Your Content?
           </h2>
